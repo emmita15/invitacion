@@ -681,6 +681,28 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
 @media(min-width:620px){#emma-gallery .gallery-stage{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){#emma-gallery .gallery-controls button{transition:none}}
 
+
+/* Ajuste móvil: evitar que elementos decorativos ensanchen el viewport en Safari. */
+html{width:100%;max-width:100%;overflow-x:hidden}
+body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip}
+main{width:100%;min-width:0;overflow-x:hidden;overflow-x:clip}
+#emma-gallery{min-width:0;max-width:none;margin-inline:0}
+#emma-gallery .gallery-frame{padding:6px;border-radius:22px;width:100%;max-width:490px;min-width:0;box-shadow:0 8px 24px #4a302011}
+#emma-gallery .gallery-stage{aspect-ratio:4/5;max-height:68vh;max-height:68svh;border-radius:16px;touch-action:pan-y;overscroll-behavior-x:contain;cursor:grab;-webkit-touch-callout:none}
+#emma-gallery .gallery-stage.dragging{cursor:grabbing}
+#emma-gallery .gallery-slide{will-change:transform;pointer-events:none}
+#emma-gallery .gallery-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:48px;padding:0;border:0;border-radius:50%;background:#30241f38;color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-shadow:0 1px 4px #0007}
+#emma-gallery .gallery-arrow svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 2px #0005)}
+#emma-gallery #gallery-prev{left:7px}#emma-gallery #gallery-next{right:7px}
+#emma-gallery .gallery-controls{padding:.2rem .55rem 0;min-height:38px;gap:10px}
+#emma-gallery .gallery-count{text-align:left;font-size:.74rem;letter-spacing:.1em}
+#emma-gallery .gallery-controls #gallery-pause{display:flex;align-items:center;gap:5px;width:auto;height:40px;padding:0 4px;background:none;border:0;border-radius:0;font:inherit;font-size:.86rem;color:var(--ink);white-space:nowrap}
+#emma-gallery #gallery-pause svg{width:13px;height:13px}
+#emma-gallery .gallery-progress{height:2px;margin:0 .5rem .4rem}
+#emma-gallery .gallery-hint{font-size:.88rem;margin:.5rem 0 0;line-height:1.35}
+@media(max-width:600px){#emma-gallery{margin-inline:-1.4rem}#emma-gallery .gallery-frame{max-width:100%}#emma-gallery .gallery-stage{aspect-ratio:4/5;max-height:65svh}#emma-gallery .gallery-intro{padding-inline:.4rem}}
+@media(min-width:620px){#emma-gallery .gallery-stage{aspect-ratio:4/3}}
+
 </style>
 </head>
 <body>
@@ -883,27 +905,6 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
     </div>
   </section>
 
-  <section id="emma-gallery" aria-labelledby="gallery-title">
-    <h2 id="gallery-title" data-a="up">Mis recuerdos</h2>
-    <div class="sep" style="color:var(--pink)"><svg class="bf" aria-hidden="true"><use href="#bs"/></svg></div>
-    <p class="gallery-intro" data-a="up">Pequeños momentos que guardo en el corazón.</p>
-    <div class="gallery-frame" role="region" aria-roledescription="carrusel" aria-label="Álbum de Emma" data-a="up">
-      <div class="gallery-stage" id="gallery-stage" tabindex="0" aria-label="Desliza o utiliza las flechas para cambiar de fotografía">
-        <div class="gallery-slide" hidden><img class="gallery-blur" alt="" aria-hidden="true" draggable="false"><img class="gallery-photo" alt="" draggable="false"></div>
-        <div class="gallery-slide" hidden><img class="gallery-blur" alt="" aria-hidden="true" draggable="false"><img class="gallery-photo" alt="" draggable="false"></div>
-        <div class="gallery-message" id="gallery-message" role="status">Cargando recuerdos…</div>
-      </div>
-      <div class="gallery-controls">
-        <button type="button" id="gallery-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <span class="gallery-count" id="gallery-count">01 / 62</span>
-        <button type="button" id="gallery-pause" aria-label="Pausar reproducción" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
-        <button type="button" id="gallery-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-      </div>
-      <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress"></span></div>
-    </div>
-    <p class="gallery-hint">Desliza para descubrir más recuerdos.</p>
-  </section>
-
   <section class="rsvp">
     <h2>Confirma tu asistencia</h2>
     <div class="sep" style="color:var(--pink)"><svg class="bf"><use href="#bs"/></svg></div>
@@ -930,6 +931,27 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
     </div>
     <p class="quote">“Hay momentos que se vuelven eternos cuando se comparten con personas especiales. Espero contar con ustedes.”</p>
   </section>
+  <section id="emma-gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" data-a="up">Mis recuerdos</h2>
+    <div class="sep" style="color:var(--pink)"><svg class="bf" aria-hidden="true"><use href="#bs"/></svg></div>
+    <p class="gallery-intro" data-a="up">Pequeños momentos que guardo en el corazón.</p>
+    <div class="gallery-frame" role="region" aria-roledescription="carrusel" aria-label="Álbum de Emma">
+      <div class="gallery-stage" id="gallery-stage" tabindex="0" aria-label="Desliza o utiliza las flechas para cambiar de fotografía">
+        <div class="gallery-slide" hidden><img class="gallery-blur" alt="" aria-hidden="true" draggable="false"><img class="gallery-photo" alt="" draggable="false"></div>
+        <div class="gallery-slide" hidden><img class="gallery-blur" alt="" aria-hidden="true" draggable="false"><img class="gallery-photo" alt="" draggable="false"></div>
+        <div class="gallery-message" id="gallery-message" role="status">Cargando recuerdos…</div>
+        <button type="button" class="gallery-arrow" id="gallery-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="gallery-arrow" id="gallery-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="gallery-controls">
+        <span class="gallery-count" id="gallery-count">01 / 62</span>
+        <button type="button" id="gallery-pause" aria-label="Pausar reproducción" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><span id="gallery-pause-text">Pausar</span></button>
+      </div>
+      <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress"></span></div>
+    </div>
+    <p class="gallery-hint">Desliza a la izquierda o derecha para ver más recuerdos.</p>
+  </section>
+
 <div class="closing-ornament" aria-hidden="true"><svg class="bot end" viewBox="0 0 360 180" aria-hidden="true"><use href="#botanical"/></svg></div>
 </main>
 
@@ -1375,15 +1397,35 @@ load().finally(()=>window.emmaSetIntroGuest(""));
       outgoing.hidden=true;outgoing.style.zIndex="";incoming.style.zIndex="";active=1-active;index=target;update();preload();
     }finally{busy=false;schedule();}
   }
-  function syncPause(){pause.setAttribute("aria-pressed",String(paused));pause.setAttribute("aria-label",paused?"Reproducir automáticamente":"Pausar reproducción");pause.querySelector("path").setAttribute("d",paused?"M8 5l12 7-12 7z":"M9 5v14M15 5v14");}
+  function syncPause(){pause.setAttribute("aria-pressed",String(paused));pause.setAttribute("aria-label",paused?"Reproducir automáticamente":"Pausar reproducción");document.getElementById("gallery-pause-text").textContent=paused?"Reproducir":"Pausar";pause.querySelector("path").setAttribute("d",paused?"M8 5l12 7-12 7z":"M9 5v14M15 5v14");}
   document.getElementById("gallery-prev").addEventListener("click",()=>move(-1));
   document.getElementById("gallery-next").addEventListener("click",()=>move(1));
   pause.addEventListener("click",()=>{paused=!paused;syncPause();schedule();});syncPause();
   stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}});
-  stage.addEventListener("pointerdown",e=>{if(!e.isPrimary||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY};stop();try{stage.setPointerCapture(e.pointerId);}catch(err){}});
-  stage.addEventListener("pointerup",e=>{if(!gesture||gesture.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1);else schedule();});
-  stage.addEventListener("pointercancel",()=>{gesture=null;schedule();});
-  stage.addEventListener("lostpointercapture",()=>{if(gesture){gesture=null;schedule();}});
+  function begin(x,y,id){if(busy||!loaded)return;gesture={id,x,y,dx:0,axis:null};stop();stage.classList.add("dragging");}
+  function drag(x,y,e){
+    if(!gesture)return;const dx=x-gesture.x,dy=y-gesture.y;
+    if(!gesture.axis&&Math.max(Math.abs(dx),Math.abs(dy))>8)gesture.axis=Math.abs(dx)>Math.abs(dy)*1.1?"x":"y";
+    if(gesture.axis==="x"){
+      if(e.cancelable)e.preventDefault();gesture.dx=dx;
+      slides[active].style.transform="translateX("+Math.max(-stage.clientWidth*.42,Math.min(stage.clientWidth*.42,dx*.82))+"px)";
+    }
+  }
+  function finish(x,y,cancelled=false){
+    if(!gesture)return;const g=gesture;gesture=null;stage.classList.remove("dragging");
+    const dx=x-g.x,dy=y-g.y;slides[active].style.transform="";
+    if(!cancelled&&(g.axis==="x"||(!g.axis&&Math.abs(dx)>Math.abs(dy)*1.2))&&Math.abs(dx)>=Math.min(46,stage.clientWidth*.13))move(dx<0?1:-1);
+    else schedule();
+  }
+  stage.addEventListener("touchstart",e=>{if(e.target.closest("button")||e.touches.length!==1)return;const t=e.changedTouches[0];begin(t.clientX,t.clientY,t.identifier);},{passive:true});
+  stage.addEventListener("touchmove",e=>{if(!gesture)return;if(e.touches.length!==1){finish(gesture.x,gesture.y,true);return;}const t=Array.from(e.touches).find(t=>t.identifier===gesture.id);if(t)drag(t.clientX,t.clientY,e);},{passive:false});
+  stage.addEventListener("touchend",e=>{if(!gesture)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===gesture.id);if(t)finish(t.clientX,t.clientY);},{passive:true});
+  stage.addEventListener("touchcancel",()=>{if(gesture)finish(gesture.x,gesture.y,true);},{passive:true});
+  stage.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||e.target.closest("button"))return;begin(e.clientX,e.clientY,e.pointerId);if(gesture)try{stage.setPointerCapture(e.pointerId);}catch(err){}});
+  stage.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&gesture&&gesture.id===e.pointerId)drag(e.clientX,e.clientY,e);});
+  stage.addEventListener("pointerup",e=>{if(e.pointerType==="mouse"&&gesture&&gesture.id===e.pointerId)finish(e.clientX,e.clientY);});
+  stage.addEventListener("pointercancel",e=>{if(e.pointerType==="mouse"&&gesture)finish(gesture.x,gesture.y,true);});
+  stage.addEventListener("lostpointercapture",e=>{if(e.pointerType==="mouse"&&gesture)finish(gesture.x,gesture.y,true);});
   if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.35;if(visible&&!loaded)start();else schedule();},{threshold:[0,.35]}).observe(stage);}else{visible=true;start();}
   document.addEventListener("visibilitychange",schedule);
   const observer=new MutationObserver(schedule);observer.observe(document.body,{attributes:true,attributeFilter:["class"]});observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
