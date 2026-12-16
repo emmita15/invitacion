@@ -8,15 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mis XV años | Emma Zoe Pardo Romo">
 <meta property="og:description" content="Te invito a compartir una noche inolvidable conmigo. Sábado, 24 de abril de 2027.">
-<meta property="og:image" content="https://ammita15.github.io/invitacion/sobre.jpeg">
-<meta property="og:image:secure_url" content="https://ammita15.github.io/invitacion/sobre.jpeg">
+<meta property="og:image" content="https://emmita15.github.io/invitacion/sobre.jpeg">
+<meta property="og:image:secure_url" content="https://emmita15.github.io/invitacion/sobre.jpeg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Fotografía de Emma Zoe">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mis XV años | Emma Zoe Pardo Romo">
 <meta name="twitter:description" content="Sábado, 24 de abril de 2027. Una noche inolvidable.">
-<meta name="twitter:image" content="https://ammita15.github.io/invitacion/sobre.jpeg">
+<meta name="twitter:image" content="https://emmita15.github.io/invitacion/sobre.jpeg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#f7f1e6;--bg2:#ece4d4;--bg3:#d9d8bf;--ink:#49332e;--silver:#6b342d;--line:#b5a68a;--pink:#946153;--blue:#87916a;--glass:rgba(255,255,255,.7);--celeste:#6cc3f2;--n1:#71372e;--n2:#9b6253;--gl:#fff;
@@ -532,6 +532,27 @@ html.emma-intro-lock,html.emma-intro-lock body{overflow:hidden;overscroll-behavi
 @media(prefers-reduced-motion:reduce){#emma-photo-intro{display:none!important}}
 
 
+
+/* Bienvenida personal entre el retrato y la portada. */
+#emma-guest-intro{position:fixed;inset:0;z-index:119;display:grid;place-items:center;isolation:isolate;overflow:hidden;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 42%,#fff8ed 0%,#eee5d6 62%,#d9d8bf 100%);opacity:0;transition:opacity .7s cubic-bezier(.22,.7,.25,1);color:#6b342d}
+#emma-guest-intro.visible{opacity:1}
+#emma-guest-intro.leaving{opacity:0;pointer-events:none;transition-duration:.85s}
+#emma-guest-intro .guest-frame{position:absolute;inset:clamp(16px,5vw,42px);border:1px solid #b79d7090;border-radius:76px 76px 18px 18px;pointer-events:none;z-index:-1}
+#emma-guest-intro .guest-frame:after{content:"";position:absolute;inset:6px;border:1px solid #b79d7038;border-radius:70px 70px 12px 12px}
+#emma-guest-intro .bot{width:min(49vw,235px);opacity:.75;z-index:-1}
+#emma-guest-intro .guest-copy{width:min(100%,650px);padding:10px 14px;text-align:center;max-height:100%;overflow:auto;opacity:0;transform:translateY(15px) scale(.98);transition:opacity .65s ease,transform .8s cubic-bezier(.22,.7,.25,1)}
+#emma-guest-intro.ready .guest-copy{opacity:1;transform:none}
+#emma-guest-intro .guest-kicker{font-family:Cinzel,Georgia,serif;font-size:clamp(.67rem,2.7vw,.92rem);letter-spacing:.17em;color:#806a4c;margin:0 0 1.15rem}
+#emma-guest-intro .guest-name{font-family:"Pinyon Script",Georgia,serif;font-size:clamp(3.1rem,12vw,5.6rem);font-weight:400;line-height:1.12;overflow-wrap:anywhere;text-wrap:balance;padding:.12em .04em .19em;margin:0;color:#713a31}
+#emma-guest-intro .guest-name.long{font-size:clamp(2rem,8vw,3.6rem)}
+#emma-guest-intro .guest-name.extra-long{font-size:clamp(1.5rem,5.8vw,2.6rem)}
+#emma-guest-intro .guest-line{display:flex;align-items:center;gap:12px;max-width:235px;margin:1.05rem auto}
+#emma-guest-intro .guest-line:before,#emma-guest-intro .guest-line:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b79d70)}
+#emma-guest-intro .guest-line:after{transform:scaleX(-1)}
+#emma-guest-intro .guest-line svg{width:32px;height:26px;flex:none}
+#emma-guest-intro .guest-note{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.15rem,4.5vw,1.55rem);line-height:1.4;color:#6d5745;margin:0 auto;max-width:360px}
+@media(prefers-reduced-motion:reduce){#emma-guest-intro,#emma-guest-intro .guest-copy{transition:none!important;transform:none!important}}
+
 /* Pensamiento elegido por Emma: sin tarjeta, integrado al fondo. */
 section.emma-thought{padding:2.1rem 0 2.5rem}
 .emma-thought .thought-ornament{color:var(--pink);max-width:220px;margin:0 auto 1.45rem}
@@ -1020,6 +1041,16 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
   aud.addEventListener("playing",syncMusic);aud.addEventListener("pause",syncMusic);aud.addEventListener("error",syncMusic);
   mus.addEventListener("click",function(){playing?pause():play();});
   // Fotografía definitiva del sobre, independiente de la foto de la cuenta regresiva.
+  // Compartimos la lectura del invitado con el formulario RSVP: sin consultas extra.
+  var personalized=/^[a-f0-9]{32}$/.test(new URLSearchParams(location.search).get("i")||"");
+  var guestName="",guestResolved=false,guestResolve;
+  var guestReady=new Promise(function(resolve){guestResolve=resolve;});
+  window.emmaSetIntroGuest=function(name){
+    if(guestResolved)return;
+    guestName=typeof name==="string"?name.trim():"";
+    guestResolved=true;guestResolve(guestName);
+  };
+  if(!personalized)window.emmaSetIntroGuest("");
   var envEl=document.getElementById("openBtn"),done=false;
   var openScreen=document.getElementById("open");
   var introPhoto="./sobre.jpeg";
@@ -1034,23 +1065,57 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
   atmosphere.appendChild(photoBack);photoWindow.appendChild(photoMain);portrait.appendChild(photoWindow);photoStage.appendChild(portrait);
   photoOverlay.appendChild(atmosphere);photoOverlay.appendChild(photoStage);
   photoMain.src=photoBack.src=introPhoto;
-  function revealInvitation(){
-    openScreen.classList.add("go");
+  var guestOverlay=null, introCompleted=false;
+  function startHero(){
     document.body.classList.add("started");
     mus.style.display="block";
   }
+  function revealInvitation(){
+    openScreen.classList.add("go");
+    if(!personalized)startHero();
+  }
   function finishIntro(){
     photoOverlay.remove();
+    if(guestOverlay)guestOverlay.remove();
     document.documentElement.classList.remove("emma-intro-lock");
     onInvitationOpened();queueReveals();
+  }
+  function prepareGuestOverlay(){
+    if(!personalized||guestOverlay||(guestResolved&&!guestName))return;
+    guestOverlay=document.createElement("div");
+    guestOverlay.id="emma-guest-intro";
+    guestOverlay.innerHTML='<div class="guest-frame" aria-hidden="true"></div><svg class="bot tl" viewBox="0 0 360 180" aria-hidden="true"><use href="#botanical"/></svg><svg class="bot br" viewBox="0 0 360 180" aria-hidden="true"><use href="#botanical"/></svg><div class="guest-copy"><p class="guest-kicker">Una invitación especial para</p><p class="guest-name"></p><div class="guest-line" aria-hidden="true"><svg viewBox="0 0 64 48"><use href="#bf"/></svg></div><p class="guest-note">Nos encantaría compartir este momento tan especial contigo.</p></div>';
+    document.body.appendChild(guestOverlay);
+    requestAnimationFrame(function(){if(guestOverlay)guestOverlay.classList.add("visible");});
+  }
+  function completePhotoIntro(){
+    if(introCompleted)return;introCompleted=true;
+    if(!personalized){finishIntro();return;}
+    prepareGuestOverlay();photoOverlay.remove();
+    // Si la conexión tarda, esperamos brevemente y nunca bloqueamos la invitación.
+    var timer;
+    Promise.race([guestReady,new Promise(function(resolve){timer=setTimeout(function(){resolve("");},1800);})]).then(function(name){
+      clearTimeout(timer);
+      if(!name||!guestOverlay){startHero();if(guestOverlay){guestOverlay.classList.add("leaving");setTimeout(finishIntro,reduce?0:850);}else{finishIntro();}return;}
+      var nameEl=guestOverlay.querySelector(".guest-name");
+      nameEl.textContent=name;
+      if(name.length>32)nameEl.classList.add("long");
+      if(name.length>65)nameEl.classList.add("extra-long");
+      guestOverlay.querySelector(".guest-note").textContent="Será una alegría compartir este momento tan especial.";
+      requestAnimationFrame(function(){guestOverlay.classList.add("ready");});
+      setTimeout(function(){
+        startHero();guestOverlay.classList.add("leaving");
+        setTimeout(finishIntro,reduce?0:850);
+      },reduce?2000:2450);
+    });
   }
   function runPhotoIntro(){
     if(!photoMain.complete){
       var settled=false,timeout;
-      function resume(){if(settled)return;settled=true;clearTimeout(timeout);photoMain.removeEventListener("load",resume);photoMain.removeEventListener("error",resume);if(photoMain.naturalWidth){runPhotoIntro();}else{revealInvitation();finishIntro();}}
+      function resume(){if(settled)return;settled=true;clearTimeout(timeout);photoMain.removeEventListener("load",resume);photoMain.removeEventListener("error",resume);if(photoMain.naturalWidth){runPhotoIntro();}else{revealInvitation();completePhotoIntro();}}
       photoMain.addEventListener("load",resume);photoMain.addEventListener("error",resume);timeout=setTimeout(resume,1500);return;
     }
-    if(!photoMain.naturalWidth){revealInvitation();finishIntro();return;}
+    if(!photoMain.naturalWidth){revealInvitation();completePhotoIntro();return;}
     var rect=envEl.getBoundingClientRect();
     var vw=window.innerWidth,vh=window.innerHeight;
     var ratio=photoMain.naturalWidth/photoMain.naturalHeight;
@@ -1092,11 +1157,12 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
         // Sin tramo inmóvil: el alejamiento y la pérdida de opacidad comienzan juntos.
         x=0;y=mix(0,-18,e);k=mix(peakScale,.82,e);
         alpha=1-p;back=1-e;
+        if(p>.30)prepareGuestOverlay();
       }
       portrait.style.transform="translate3d("+x+"px,"+y+"px,0) scale("+k+")";
       portrait.style.opacity=alpha;
       atmosphere.style.opacity=back;
-      if(elapsed<total){requestAnimationFrame(frame);}else{finishIntro();}
+      if(elapsed<total){requestAnimationFrame(frame);}else{completePhotoIntro();}
     }
     requestAnimationFrame(frame);
   }
@@ -1105,7 +1171,7 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
     envEl.classList.add("opened");
     openScreen.classList.add("op");
     play();
-    if(reduce||!introPhoto){revealInvitation();finishIntro();return;}
+    if(reduce||!introPhoto){if(personalized)document.documentElement.classList.add("emma-intro-lock");revealInvitation();completePhotoIntro();return;}
     document.documentElement.classList.add("emma-intro-lock");
     openScreen.classList.add("photo-opening");
     // La solapa se abre antes de que el retrato empiece a salir.
@@ -1140,7 +1206,7 @@ async function load(){
   if(!token)return;
   if(!/^[a-f0-9]{32}$/.test(token)){message.textContent='Este enlace no es válido. Solicita tu invitación personal a la familia.';return;}
   message.textContent='Cargando tu invitación personal…';
-  try{ref=doc(db,'invitaciones',token);const snap=await getDocFromServer(ref);if(!snap.exists()||!snap.data().activa)throw new Error('inactive');invitation=snap.data();render();}
+  try{ref=doc(db,'invitaciones',token);const snap=await getDocFromServer(ref);if(!snap.exists()||!snap.data().activa)throw new Error('inactive');invitation=snap.data();window.emmaSetIntroGuest(invitation.nombre);render();}
   catch(error){message.textContent=error.code==='unavailable'?'No pudimos conectar. Revisa tu conexión y recarga la página.':'No pudimos abrir esta invitación. Verifica el enlace con la familia o intenta nuevamente.';}
 }
 async function respond(yes){
@@ -1155,7 +1221,7 @@ async function respond(yes){
 $r('rsvp-yes').addEventListener('click',()=>respond(true));
 $r('rsvp-no').addEventListener('click',()=>respond(false));
 $r('rsvp-change').addEventListener('click',showForm);
-load();
+load().finally(()=>window.emmaSetIntroGuest(""));
 </script>
 </body>
 </html>
