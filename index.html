@@ -703,6 +703,33 @@ main{width:100%;min-width:0;overflow-x:hidden;overflow-x:clip}
 @media(max-width:600px){#emma-gallery{margin-inline:-1.4rem}#emma-gallery .gallery-frame{max-width:100%}#emma-gallery .gallery-stage{aspect-ratio:4/5;max-height:65svh}#emma-gallery .gallery-intro{padding-inline:.4rem}}
 @media(min-width:620px){#emma-gallery .gallery-stage{aspect-ratio:4/3}}
 
+
+/* Confirmación: dos opciones claramente visibles, sin presión visual. */
+.rsvp{padding-bottom:.65rem}
+#rsvp-personal #rsvp-status:empty{display:none}
+#rsvp-form .rsvp-options{display:grid;gap:.72rem;margin-top:1rem}
+#rsvp-personal .rsvp-choice{display:flex;align-items:center;justify-content:flex-start;gap:.85rem;width:100%;min-height:64px;margin:0;padding:.85rem 1rem;border-radius:17px;letter-spacing:0;line-height:1.2;text-align:left;animation:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s,filter .2s}
+#rsvp-personal .rsvp-choice .choice-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:50%;border:1px solid currentColor;opacity:.9}
+#rsvp-personal .rsvp-choice .choice-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#rsvp-personal .rsvp-choice .choice-copy{flex:1;min-width:0;display:block}
+#rsvp-personal .rsvp-choice strong{display:block;font-size:1.22rem;font-weight:600;line-height:1.2}
+#rsvp-personal .rsvp-choice small{display:block;margin-top:.23rem;font-size:1rem;line-height:1.25;font-weight:400;letter-spacing:0}
+#rsvp-personal #rsvp-yes{background:linear-gradient(135deg,#713a31,#965f50);border:1px solid #713a31;color:#fff8e9;box-shadow:0 3px 10px #713a311c;text-shadow:none}
+#rsvp-personal #rsvp-yes .choice-icon{background:#fff8e91c;border-color:#fff8e96b}
+#rsvp-personal #rsvp-no{background:linear-gradient(135deg,#e3e6d2,#d4d9bd);color:#424b35;border:1px solid #919875;box-shadow:0 3px 10px #46502e12}
+#rsvp-personal #rsvp-no .choice-icon{background:#f8f9ed80;border-color:#929a76}
+#rsvp-personal #rsvp-no:hover{background:#cbd2b2;color:#343e29}
+#rsvp-personal .rsvp-choice:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
+#rsvp-personal .rsvp-choice:disabled{opacity:.55;cursor:wait}
+#rsvp-personal #rsvp-change{background:#f6efe1;border-color:#ab997c;color:#5c4235}
+#emma-gallery{padding-top:1.2rem;padding-bottom:.85rem}
+.rsvp + #emma-gallery::before{display:none}
+#emma-gallery .gallery-intro{margin:.15rem 0 .85rem}
+#emma-gallery > .sep{margin:.65rem auto}
+#emma-gallery .gallery-closing-quote{max-width:440px;margin:1.7rem auto .25rem;padding:0 .6rem;font-size:clamp(1.13rem,4.8vw,1.3rem);line-height:1.55;color:var(--ink)}
+@media(max-width:380px){#rsvp-personal .rsvp-choice{padding:.8rem .7rem;gap:.65rem}#rsvp-personal .rsvp-choice .choice-icon{flex-basis:34px;height:34px}#rsvp-personal .rsvp-choice strong{font-size:1.12rem}#rsvp-personal .rsvp-choice small{font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){#rsvp-personal .rsvp-choice{transition:none}}
+
 </style>
 </head>
 <body>
@@ -919,8 +946,16 @@ main{width:100%;min-width:0;overflow-x:hidden;overflow-x:clip}
         <div id="rsvp-form" hidden>
           <label for="rsvp-count">¿Cuántas personas asistirán?</label>
           <select id="rsvp-count"></select>
-          <button type="button" class="btn solid" id="rsvp-yes">Con gusto, confirmo mi asistencia</button>
-          <button type="button" class="btn rsvp-decline" id="rsvp-no">Muchas gracias por la invitación, lamentablemente no podré asistir</button>
+          <div class="rsvp-options" role="group" aria-label="Elige tu respuesta de asistencia">
+            <button type="button" class="btn solid rsvp-choice" id="rsvp-yes" aria-label="Con gusto, confirmo mi asistencia">
+              <span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+              <span class="choice-copy"><strong>Confirmo mi asistencia</strong><small>Con gusto, ahí estaré.</small></span>
+            </button>
+            <button type="button" class="btn rsvp-decline rsvp-choice" id="rsvp-no" aria-label="Muchas gracias por la invitación, lamentablemente no podré asistir">
+              <span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.2-8.8 10-8.8 10s-8.8-5.8-8.8-10a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg></span>
+              <span class="choice-copy"><strong>Lamentablemente no podré asistir</strong><small>Muchas gracias por la invitación.</small></span>
+            </button>
+          </div>
         </div>
         <div id="rsvp-result" hidden>
           <h3 id="rsvp-result-title"></h3><p id="rsvp-result-text"></p>
@@ -929,7 +964,6 @@ main{width:100%;min-width:0;overflow-x:hidden;overflow-x:clip}
       </div>
       <p id="rsvp-status" role="status"></p>
     </div>
-    <p class="quote">“Hay momentos que se vuelven eternos cuando se comparten con personas especiales. Espero contar con ustedes.”</p>
   </section>
   <section id="emma-gallery" aria-labelledby="gallery-title">
     <h2 id="gallery-title" data-a="up">Mis recuerdos</h2>
@@ -950,6 +984,7 @@ main{width:100%;min-width:0;overflow-x:hidden;overflow-x:clip}
       <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress"></span></div>
     </div>
     <p class="gallery-hint">Desliza a la izquierda o derecha para ver más recuerdos.</p>
+    <p class="quote gallery-closing-quote">“Hay momentos que se vuelven eternos cuando se comparten con personas especiales. Espero contar con ustedes.”</p>
   </section>
 
 <div class="closing-ornament" aria-hidden="true"><svg class="bot end" viewBox="0 0 360 180" aria-hidden="true"><use href="#botanical"/></svg></div>
