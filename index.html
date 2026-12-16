@@ -8,15 +8,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mis XV años | Emma Zoe Pardo Romo">
 <meta property="og:description" content="Te invito a compartir una noche inolvidable conmigo. Sábado, 24 de abril de 2027.">
-<meta property="og:image" content="https://emmita15.github.io/invitacion/sobre.jpeg">
-<meta property="og:image:secure_url" content="https://emmita15.github.io/invitacion/sobre.jpeg">
+<meta property="og:image" content="https://emmita15.github.io/invitacion/preview.jpg">
+<meta property="og:image:secure_url" content="https://emmita15.github.io/invitacion/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fotografía de Emma Zoe">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mis XV años | Emma Zoe Pardo Romo">
 <meta name="twitter:description" content="Sábado, 24 de abril de 2027. Una noche inolvidable.">
-<meta name="twitter:image" content="https://emmita15.github.io/invitacion/sobre.jpeg">
+<meta name="twitter:image" content="https://emmita15.github.io/invitacion/preview.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#f7f1e6;--bg2:#ece4d4;--bg3:#d9d8bf;--ink:#49332e;--silver:#6b342d;--line:#b5a68a;--pink:#946153;--blue:#87916a;--glass:rgba(255,255,255,.7);--celeste:#6cc3f2;--n1:#71372e;--n2:#9b6253;--gl:#fff;
@@ -614,6 +616,71 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
 #rsvp-personal .rsvp-decline{border:1px solid #b7a68b;background:transparent;color:inherit;box-shadow:none;font-size:1rem;padding:.8rem 1rem}
 #rsvp-status{font-size:.95rem;min-height:1.4em}
 
+
+/* Ampersand sutil dentro de cada tarjeta + ampersand decorativo entre ambas. */
+.family-card.family-godparents .family-amp{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  gap:.7rem;margin:.34rem auto .4rem;
+  font-family:"Pinyon Script","Cormorant Garamond",Georgia,serif;
+  font-weight:400;font-style:normal;font-size:clamp(2rem,6.8vw,2.5rem);
+  line-height:1;color:#9c7d58;
+  text-shadow:0 1px 0 #fff8e8;
+}
+.family-card.family-godparents .family-amp::before,
+.family-card.family-godparents .family-amp::after{
+  content:"";flex:0 1 clamp(28px,10vw,48px);height:1px;
+  background:linear-gradient(90deg,transparent,#c0ab8a);
+}
+.family-card.family-godparents .family-amp::after{
+  background:linear-gradient(90deg,#c0ab8a,transparent);
+}
+.family-cards-amp{
+  display:flex;align-items:center;justify-content:center;gap:.8rem;
+  margin:.25rem auto .95rem;max-width:240px;opacity:.95;
+}
+.family-cards-amp::before,
+.family-cards-amp::after{
+  content:"";height:1px;flex:1;
+  background:linear-gradient(90deg,transparent,#c9b493);
+}
+.family-cards-amp::after{background:linear-gradient(90deg,#c9b493,transparent)}
+.family-cards-amp span{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:54px;height:54px;border-radius:50%;
+  border:1px solid rgba(183,166,139,.65);
+  background:radial-gradient(circle at 50% 40%,#fffaf2 0%,#f6ecdd 72%,#f1e4d1 100%);
+  box-shadow:0 6px 16px rgba(105,80,57,.08), inset 0 1px 0 rgba(255,255,255,.85);
+  font-family:"Pinyon Script","Cormorant Garamond",Georgia,serif;
+  font-size:clamp(2.1rem,8vw,2.8rem);line-height:1;color:#9b7750;
+  transform:translateY(-2px);
+}
+
+
+/* Galería de recuerdos de Emma. Todas las fotos conservan su proporción. */
+#emma-gallery{position:relative;padding:2.8rem 0 2.5rem;--gallery-line:#b7a68b}
+#emma-gallery .gallery-intro{margin:.2rem 0 1.5rem;font-style:italic}
+#emma-gallery .gallery-frame{position:relative;margin:0 auto;width:100%;max-width:490px;padding:9px;border:1px solid var(--gallery-line);border-radius:26px;background:rgba(255,250,240,.36);box-shadow:0 12px 34px #4a302014}
+#emma-gallery .gallery-stage{position:relative;isolation:isolate;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:var(--bg3);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#emma-gallery .gallery-slide{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--bg3)}
+#emma-gallery .gallery-slide[hidden]{display:none!important}
+#emma-gallery .gallery-blur{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);object-fit:cover;filter:blur(24px);opacity:.48;transform:scale(1.08);pointer-events:none}
+#emma-gallery .gallery-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#362e2518,#f4ead51a);pointer-events:none}
+#emma-gallery .gallery-photo{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center;display:block;pointer-events:none;-webkit-user-drag:none}
+#emma-gallery .gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:.75rem .2rem .15rem}
+#emma-gallery .gallery-controls button{border:1px solid var(--gallery-line);background:transparent;color:var(--ink);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;flex-shrink:0;transition:background .2s,transform .2s}
+#emma-gallery .gallery-controls button:active{transform:scale(.92)}
+#emma-gallery .gallery-controls button:hover{background:#b7a68b22}
+#emma-gallery .gallery-controls button:focus-visible,#emma-gallery .gallery-stage:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
+#emma-gallery .gallery-controls button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#emma-gallery .gallery-count{font-family:"Cinzel",Georgia,serif;font-size:.78rem;letter-spacing:.12em;white-space:nowrap;flex:1;text-align:center}
+#emma-gallery .gallery-progress{height:3px;overflow:hidden;border-radius:3px;background:#b7a68b33;margin:.55rem .4rem .25rem}
+#emma-gallery .gallery-progress span{display:block;height:100%;width:100%;background:var(--silver);transform-origin:left;transform:scaleX(0)}
+#emma-gallery .gallery-hint{font-size:.93rem;font-style:italic;margin:.7rem 0 0;opacity:.75}
+#emma-gallery .gallery-message{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:1rem;font-size:1rem;background:var(--bg2)}
+#emma-gallery .gallery-message[hidden]{display:none!important}
+@media(min-width:620px){#emma-gallery .gallery-stage{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){#emma-gallery .gallery-controls button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -703,6 +770,7 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
         <h3>Mis padres</h3>
         <span class="family-name">Oscar Pardo</span><span class="family-amp">&amp;</span><span class="family-name">Nair Romo</span>
       </div>
+      <div class="family-cards-amp" aria-hidden="true" data-a="fade"><span>&amp;</span></div>
       <div class="family-card family-godparents" data-a="up">
         <svg class="family-floral" viewBox="0 0 150 60" aria-hidden="true"><g fill="none" stroke="#8f8f68" stroke-width="1.3"><path d="M7 40Q37 17 75 38M143 40Q113 17 75 38"/></g><g color="#a5a47b"><use href="#leaf" x="8" y="20" width="32" height="15" transform="rotate(-30 24 27)"/><use href="#leaf" x="36" y="26" width="29" height="14" transform="rotate(25 50 33)"/><use href="#leaf" x="110" y="20" width="32" height="15" transform="rotate(210 126 27)"/><use href="#leaf" x="85" y="26" width="29" height="14" transform="rotate(155 100 33)"/></g><use href="#rose" x="56" y="11" width="38" height="38"/><use href="#flower" x="40" y="26" width="22" height="22" color="#e1c2a6"/><use href="#flower" x="88" y="26" width="22" height="22" color="#e1c2a6"/></svg>
         <svg class="family-floral corner-bottom" viewBox="0 0 150 60" aria-hidden="true"><g fill="none" stroke="#8f8f68" stroke-width="1.3"><path d="M7 40Q37 17 75 38M143 40Q113 17 75 38"/></g><g color="#a5a47b"><use href="#leaf" x="8" y="20" width="32" height="15" transform="rotate(-30 24 27)"/><use href="#leaf" x="36" y="26" width="29" height="14" transform="rotate(25 50 33)"/><use href="#leaf" x="110" y="20" width="32" height="15" transform="rotate(210 126 27)"/><use href="#leaf" x="85" y="26" width="29" height="14" transform="rotate(155 100 33)"/></g><use href="#rose" x="56" y="11" width="38" height="38"/><use href="#flower" x="40" y="26" width="22" height="22" color="#e1c2a6"/><use href="#flower" x="88" y="26" width="22" height="22" color="#e1c2a6"/></svg>
@@ -813,6 +881,27 @@ section.emma-thought{padding:2.1rem 0 2.5rem}
         <li data-a="up" style="--d:0.16s"><span class="program-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14A8 8 0 1 1 10 4a7 7 0 0 0 9 10ZM18 3v6M15 6h6M22 11h.01"/></svg></span><div><span class="program-time">2:00 a.m.</span><span class="program-event">Fin del evento</span></div></li>
       </ol>
     </div>
+  </section>
+
+  <section id="emma-gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" data-a="up">Mis recuerdos</h2>
+    <div class="sep" style="color:var(--pink)"><svg class="bf" aria-hidden="true"><use href="#bs"/></svg></div>
+    <p class="gallery-intro" data-a="up">Pequeños momentos que guardo en el corazón.</p>
+    <div class="gallery-frame" role="region" aria-roledescription="carrusel" aria-label="Álbum de Emma" data-a="up">
+      <div class="gallery-stage" id="gallery-stage" tabindex="0" aria-label="Desliza o utiliza las flechas para cambiar de fotografía">
+        <div class="gallery-slide" hidden><img class="gallery-blur" alt="" aria-hidden="true" draggable="false"><img class="gallery-photo" alt="" draggable="false"></div>
+        <div class="gallery-slide" hidden><img class="gallery-blur" alt="" aria-hidden="true" draggable="false"><img class="gallery-photo" alt="" draggable="false"></div>
+        <div class="gallery-message" id="gallery-message" role="status">Cargando recuerdos…</div>
+      </div>
+      <div class="gallery-controls">
+        <button type="button" id="gallery-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span class="gallery-count" id="gallery-count">01 / 62</span>
+        <button type="button" id="gallery-pause" aria-label="Pausar reproducción" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+        <button type="button" id="gallery-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress"></span></div>
+    </div>
+    <p class="gallery-hint">Desliza para descubrir más recuerdos.</p>
   </section>
 
   <section class="rsvp">
@@ -1223,5 +1312,83 @@ $r('rsvp-no').addEventListener('click',()=>respond(false));
 $r('rsvp-change').addEventListener('click',showForm);
 load().finally(()=>window.emmaSetIntroGuest(""));
 </script>
+<script>
+(function(){
+  "use strict";
+  const gallery=document.getElementById("emma-gallery");
+  const stage=document.getElementById("gallery-stage");
+  const slides=Array.from(stage.querySelectorAll(".gallery-slide"));
+  const count=document.getElementById("gallery-count"), message=document.getElementById("gallery-message");
+  const pause=document.getElementById("gallery-pause"), bar=document.getElementById("gallery-progress");
+  const first="Screenshot 2026-12-16 120009.png";
+  const rest=["Screenshot 2026-12-16 105908.png", "Screenshot 2026-12-16 115920.png", "Screenshot 2026-12-16 115905.png", "Screenshot 2026-12-16 115438.png", "Screenshot 2026-12-16 115408.png", "Screenshot 2026-12-16 115352.png", "Screenshot 2026-12-16 115343.png", "Screenshot 2026-12-16 115320.png", "Screenshot 2026-12-16 115303.png", "Screenshot 2026-12-16 115247.png", "Screenshot 2026-12-16 115212.png", "Screenshot 2026-12-16 115158.png", "Screenshot 2026-12-16 115135.png", "Screenshot 2026-12-16 115121.png", "Screenshot 2026-12-16 115053.png", "Screenshot 2026-12-16 115037.png", "Screenshot 2026-12-16 115027.png", "Screenshot 2026-12-16 114947.png", "Screenshot 2026-12-16 114931.png", "Screenshot 2026-12-16 114919.png", "Screenshot 2026-12-16 114901.png", "Screenshot 2026-12-16 114817.png", "Screenshot 2026-12-16 114744.png", "Screenshot 2026-12-16 114707.png", "Screenshot 2026-12-16 114645.png", "Screenshot 2026-12-16 114552.png", "Screenshot 2026-12-16 114533.png", "Screenshot 2026-12-16 114430.png", "Screenshot 2026-12-16 114406.png", "Screenshot 2026-12-16 114338.png", "Screenshot 2026-12-16 114048.png", "Screenshot 2026-12-16 113928.png", "Screenshot 2026-12-16 113335.png", "Screenshot 2026-12-16 113257.png", "Screenshot 2026-12-16 113222.png", "Screenshot 2026-12-16 113151.png", "Screenshot 2026-12-16 112939.png", "Screenshot 2026-12-16 112922.png", "Screenshot 2026-12-16 112734.png", "Screenshot 2026-12-16 112654.png", "Screenshot 2026-12-16 112547.png", "Screenshot 2026-12-16 112513.png", "Screenshot 2026-12-16 112454.png", "Screenshot 2026-12-16 112438.png", "Screenshot 2026-12-16 112218.png", "Screenshot 2026-12-16 111131.png", "Screenshot 2026-12-16 110942.png", "Screenshot 2026-12-16 110912.png", "Screenshot 2026-12-16 110812.png", "Screenshot 2026-12-16 110751.png", "Screenshot 2026-12-16 110626.png", "Screenshot 2026-12-16 110507.png", "Screenshot 2026-12-16 110452.png", "Screenshot 2026-12-16 110431.png", "Screenshot 2026-12-16 110412.png", "Screenshot 2026-12-16 110354.png", "Screenshot 2026-12-16 110322.png", "Screenshot 2026-12-16 110240.png", "Screenshot 2026-12-16 110225.png", "Screenshot 2026-12-16 110114.png", "Screenshot 2026-12-16 105959.png"];
+  // Fisher–Yates: solo se mezclan las 61 fotos restantes, una vez por carga.
+  for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
+  const photos=[first,...rest];
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const delay=4500, transition=440;
+  let index=0, active=0, loaded=false, visible=false, paused=reduce, busy=false, timer=0, progress=null, prefix=null, gesture=null;
+  const urls=new Map();
+  const wrap=n=>(n+photos.length)%photos.length;
+  function path(name,folder){return folder+encodeURIComponent(name);}
+  function attempt(url){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(url);img.onerror=reject;img.src=url;});}
+  async function getPhoto(n){
+    if(urls.has(n))return urls.get(n);
+    const candidates=prefix===null?["./","./Emma/"]:[prefix,prefix==="./"?"./Emma/":"./"];
+    for(const folder of candidates){try{const url=await attempt(path(photos[n],folder));prefix=folder;urls.set(n,url);return url;}catch(e){}}
+    throw new Error("Foto no disponible");
+  }
+  function stop(){clearTimeout(timer);timer=0;if(progress){progress.cancel();progress=null;}bar.style.transform="scaleX(0)";}
+  function canPlay(){return loaded&&visible&&!paused&&!busy&&!gesture&&!document.hidden&&document.body.classList.contains("started")&&!document.documentElement.classList.contains("emma-intro-lock");}
+  function schedule(){stop();if(!canPlay())return;if(bar.animate&&!reduce)progress=bar.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:delay,fill:"forwards",easing:"linear"});timer=setTimeout(()=>move(1),delay);}
+  function preload(){[wrap(index+1),wrap(index-1)].forEach(n=>getPhoto(n).catch(()=>{}));}
+  function update(){count.textContent=String(index+1).padStart(2,"0")+" / "+photos.length;slides[active].querySelector(".gallery-photo").alt=index===0?"Emma de pequeña, primer recuerdo":"Recuerdo de Emma, fotografía "+(index+1)+" de "+photos.length;}
+  async function populate(slide,url){
+    const photo=slide.querySelector(".gallery-photo");
+    photo.src=url;slide.querySelector(".gallery-blur").src=url;
+    if(photo.decode){try{await photo.decode();}catch(e){}}
+  }
+  async function start(){
+    if(loaded||busy)return;busy=true;
+    try{const url=await getPhoto(0);await populate(slides[0],url);slides[0].hidden=false;slides[0].setAttribute("aria-hidden","false");slides[1].setAttribute("aria-hidden","true");message.hidden=true;loaded=true;update();preload();}
+    catch(e){message.textContent="La fotografía aún no está disponible. Vuelve a intentarlo con las flechas.";}
+    finally{busy=false;schedule();}
+  }
+  async function move(direction){
+    if(busy)return;if(!loaded){start();return;}
+    stop();busy=true;
+    let target=wrap(index+direction),url;
+    try{
+      // Si falta alguna foto en GitHub, se conserva la actual y se omite la que no cargó.
+      for(let i=0;i<photos.length-1;i++){
+        try{url=await getPhoto(target);break;}catch(e){target=wrap(target+direction);if(target===index)break;}
+      }
+      if(!url||target===index)return;
+      const outgoing=slides[active], incoming=slides[1-active];
+      await populate(incoming,url);
+      incoming.hidden=false;incoming.setAttribute("aria-hidden","false");outgoing.setAttribute("aria-hidden","true");incoming.style.zIndex="2";outgoing.style.zIndex="1";
+      if(!reduce&&incoming.animate){
+        const a=incoming.animate([{opacity:0,transform:"translateX("+(direction*13)+"%)"},{opacity:1,transform:"translateX(0)"}],{duration:transition,easing:"cubic-bezier(.22,.75,.25,1)"});
+        const b=outgoing.animate([{opacity:1,transform:"translateX(0)"},{opacity:0,transform:"translateX("+(-direction*13)+"%)"}],{duration:transition,easing:"ease-out"});
+        await Promise.allSettled([a.finished,b.finished]);
+      }
+      outgoing.hidden=true;outgoing.style.zIndex="";incoming.style.zIndex="";active=1-active;index=target;update();preload();
+    }finally{busy=false;schedule();}
+  }
+  function syncPause(){pause.setAttribute("aria-pressed",String(paused));pause.setAttribute("aria-label",paused?"Reproducir automáticamente":"Pausar reproducción");pause.querySelector("path").setAttribute("d",paused?"M8 5l12 7-12 7z":"M9 5v14M15 5v14");}
+  document.getElementById("gallery-prev").addEventListener("click",()=>move(-1));
+  document.getElementById("gallery-next").addEventListener("click",()=>move(1));
+  pause.addEventListener("click",()=>{paused=!paused;syncPause();schedule();});syncPause();
+  stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}});
+  stage.addEventListener("pointerdown",e=>{if(!e.isPrimary||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY};stop();try{stage.setPointerCapture(e.pointerId);}catch(err){}});
+  stage.addEventListener("pointerup",e=>{if(!gesture||gesture.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1);else schedule();});
+  stage.addEventListener("pointercancel",()=>{gesture=null;schedule();});
+  stage.addEventListener("lostpointercapture",()=>{if(gesture){gesture=null;schedule();}});
+  if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.35;if(visible&&!loaded)start();else schedule();},{threshold:[0,.35]}).observe(stage);}else{visible=true;start();}
+  document.addEventListener("visibilitychange",schedule);
+  const observer=new MutationObserver(schedule);observer.observe(document.body,{attributes:true,attributeFilter:["class"]});observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+
 </body>
 </html>
