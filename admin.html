@@ -1,6 +1,79 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emma · Administración de invitados</title><style>
 :root{color-scheme:light;--ink:#282e29;--muted:#68716a;--green:#355d49;--bg:#f6f7f3;--line:#e1e5de;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#fff;color:var(--ink);font-weight:600}button:hover{background:#eef2eb}button:disabled{opacity:.5;cursor:wait}button.primary{background:var(--green);border-color:var(--green);color:white}button.primary:hover{background:#284a39}button.danger{color:#9b4343}input,select{padding:11px 12px;border:1px solid #d3d9d1;border-radius:9px;background:white;color:var(--ink);min-width:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #6b8b73;outline-offset:2px}label{font-weight:600;font-size:13px;display:block;margin-bottom:6px}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,32px);letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}small,.muted{color:var(--muted)}[hidden]{display:none!important}.login{width:min(440px,calc(100% - 32px));margin:12vh auto;background:white;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 12px 50px #283b2910}.login .brand{margin-bottom:30px}.login input{width:100%;margin-bottom:16px}.login button{width:100%}.brand{font-size:24px;font-family:Georgia,serif;letter-spacing:-.5px}.brand small{display:block;font:11px system-ui;letter-spacing:2px;text-transform:uppercase;color:#96a599;margin-top:4px}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:28px 19px;background:#263c30;color:#fff;display:flex;flex-direction:column;gap:36px}.sidebar nav{display:grid;gap:8px}.sidebar nav button{background:transparent;color:#d8e3d8;border:0;text-align:left}.sidebar nav button.active{background:#45604d;color:#fff}.sidebar nav button:hover{background:#45604d}.sidebar footer{margin-top:auto;overflow-wrap:anywhere}.sidebar footer small{color:#d1dcd1}.sidebar footer button{margin-top:12px;width:100%;background:transparent;border-color:#738778;color:#fff}.main{padding:32px;max-width:1500px;width:100%;margin:0 auto}.head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#758276;font-weight:700;margin-bottom:5px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:18px}.stat .value{font-size:32px;font-weight:650;letter-spacing:-1px;margin:7px 0;line-height:1}.stat small{display:block}.stat.good .value{color:#355d49}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}.progress{height:9px;background:#edf0e9;border-radius:20px;overflow:hidden;display:flex;margin:13px 0}.progress span{transition:width .35s}.progress .yes{background:#678d6f}.progress .no{background:#bb9f8d}.progress .pending{background:#d9c99f}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar input{flex:1;min-width:160px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;min-width:760px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.65px}td,th{padding:13px 10px;border-bottom:1px solid #edf0eb}td:first-child{font-weight:600;max-width:250px;overflow-wrap:anywhere}td small{display:block;font-weight:400}.pill{padding:4px 9px;border-radius:20px;font-size:12px;white-space:nowrap;background:#f0eee7;color:#806e41}.pill.confirmado{background:#e6f1e6;color:#376447}.pill.rechazado{background:#f3ede7;color:#806754}.pill.inactiva{background:#ececec;color:#626262}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{font-size:12px;padding:6px 9px}.status{min-height:22px;color:#68716a;font-size:13px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{color:#a24444}.empty{text-align:center;color:var(--muted);padding:24px}.dialog{width:min(480px,calc(100% - 30px));max-height:90vh;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 15px 60px #1114;color:var(--ink)}.dialog::backdrop{background:#1d2c255c;backdrop-filter:blur(3px)}.dialog input,.dialog select{width:100%;margin-bottom:14px}.dialog h2{margin-bottom:18px}.dialog .check{display:flex;align-items:center;gap:9px;font-weight:500;margin:0 0 18px}.dialog .check input{width:auto;margin:0}.dialog .buttons{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.links{display:flex;gap:8px;flex-wrap:wrap}.links input{flex:1}.help{padding:12px;border-radius:9px;background:#f3f5ef;color:#59665b;font-size:13px;margin:12px 0}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.sub{font-size:13px;color:var(--muted)}.toast{position:fixed;bottom:22px;right:22px;background:#263c30;color:white;padding:12px 19px;border-radius:10px;box-shadow:0 8px 20px #0002;z-index:5;max-width:calc(100% - 44px)}@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{height:auto;position:relative;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:16px;flex-wrap:wrap}.sidebar nav{display:flex}.sidebar footer{margin:0}.sidebar footer small{display:none}.sidebar footer button{margin:0}.main{padding:20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.main{padding:12px}.card{padding:13px}.stat{padding:12px}.stat .value{font-size:26px}.sidebar nav{display:none}.head button{width:100%}.toolbar select,.toolbar button{flex:1}.toolbar input{flex-basis:100%}}
+
+/* Mobile-first adaptation of the existing admin. */
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{min-width:0;overflow-wrap:anywhere}
+.main,.card,.sidebar,.toolbar,.table-wrap{min-width:0}
+button,input,select{max-width:100%}
+button{touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-offset:2px}
+.dialog{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:1050px){
+ .layout{display:block;min-width:0}
+ .sidebar{position:relative;top:auto;height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:18px 20px 12px;padding-top:max(18px,env(safe-area-inset-top));border-radius:0 0 20px 20px}
+ .sidebar .brand{font-size:23px;line-height:1.15;min-width:0}
+ .sidebar .brand small{font-size:10px;letter-spacing:1.4px}
+ .sidebar footer{grid-column:2;grid-row:1;margin:0;align-self:center}
+ .sidebar footer small{display:none}
+ .sidebar footer button{margin:0;width:auto;min-height:44px;font-size:12px;padding:8px 12px;white-space:nowrap}
+ .sidebar nav{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:8px}
+ .sidebar nav button{text-align:center;min-height:44px;border:1px solid #ffffff20}
+ .main{padding:22px 16px max(28px,env(safe-area-inset-bottom));max-width:760px}
+ .head{display:grid;gap:15px;margin-bottom:20px}
+ .head h1{font-size:clamp(25px,7vw,32px);line-height:1.15;margin-bottom:6px}
+ .head #newGuest{width:100%;min-height:50px;font-size:15px;box-shadow:0 4px 12px #355d491a}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+ .stat{padding:14px;min-width:0;border-radius:15px;display:flex;flex-direction:column}
+ .stat .value{font-size:clamp(25px,7.5vw,34px);margin:9px 0;font-variant-numeric:tabular-nums}
+ .stat small{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+ .stat small:last-child{margin-top:auto}
+ .card{padding:16px;border-radius:16px;margin-bottom:15px}
+ #guests{padding:0;border:0;background:transparent}
+ #guests>.topline{align-items:start;gap:12px}
+ #guests>.topline>div{flex:1;min-width:0}
+ #exportBtn{min-height:44px;font-size:12px;padding:8px 10px;flex-shrink:0}
+ .toolbar{display:grid;grid-template-columns:1fr;gap:8px;margin:16px 0 8px}
+ .toolbar input,.toolbar select{width:100%;min-width:0;min-height:48px;font-size:16px}
+ #dataStatus:empty{display:none}
+ .table-wrap{overflow:visible;min-width:0}
+ table,tbody{display:block;width:100%;min-width:0}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ tbody{display:grid;gap:12px}
+ tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'name name' 'state state' 'passes count' 'response response' 'actions actions';gap:10px 12px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #283b2906;min-width:0}
+ tbody td{display:block;min-width:0;max-width:none!important;border:0;padding:0;overflow-wrap:anywhere;line-height:1.35}
+ tbody td:nth-child(1){grid-area:name;font-size:18px;font-weight:700;line-height:1.25}
+ tbody td:nth-child(2){grid-area:passes;background:#f5f7f3;padding:10px;border-radius:10px;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+ tbody td:nth-child(3){grid-area:state}
+ tbody td:nth-child(4){grid-area:count;background:#f5f7f3;padding:10px;border-radius:10px;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+ tbody td:nth-child(5){grid-area:response;font-size:13px;color:var(--muted)}
+ tbody td:nth-child(2)::before,tbody td:nth-child(4)::before,tbody td:nth-child(5)::before{content:attr(data-label);display:block;font-size:11px;font-weight:500;color:var(--muted);margin-bottom:4px}
+ .pill{display:inline-block;max-width:100%;white-space:normal;padding:5px 10px;font-size:12px;font-weight:600}
+ tbody td.actions{grid-area:actions;display:grid;grid-template-columns:1.25fr 1fr;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+ .actions button{min-height:44px;padding:8px 9px;font-size:13px;line-height:1.25;white-space:normal}
+ .actions button:first-child{background:var(--green);color:white;border-color:var(--green)}
+ .actions button.danger{grid-column:1/-1;border-color:#e8dad5;background:#fffaf8;color:#9b4343}
+ .dialog{width:min(480px,calc(100% - 24px));padding:22px;max-width:calc(100% - 24px);margin:auto;border-radius:18px}
+ .dialog input:not([type=checkbox]),.dialog select,.login input{font-size:16px;min-height:48px}
+ .dialog .check{min-height:44px;align-items:center}
+ .dialog .check input{width:20px;height:20px;flex:0 0 20px}
+ .dialog .buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .dialog .buttons button{min-height:46px;font-size:14px;white-space:normal}
+ #share .buttons{grid-template-columns:1fr 1fr}
+ #shareWA{grid-column:1/-1;grid-row:1}
+ #shareLink{margin-bottom:12px;width:100%;font-size:16px}
+ .login{margin:clamp(25px,8vh,90px) auto;width:min(440px,calc(100% - 32px));padding:26px 22px}
+ .login button{min-height:48px}
+ .toast{bottom:max(16px,env(safe-area-inset-bottom));right:12px;left:12px;max-width:none;text-align:center}
+}
+@media(max-width:360px){
+ .main{padding-inline:12px}.sidebar{padding-inline:14px}.stat{padding:12px}.card{padding:13px}
+ tbody tr{padding:13px}.dialog{padding:17px}.head h1{font-size:25px}
+}
+@media(min-width:650px) and (max-width:1050px){tbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 </style></head><body>
 <section id="login" class="login"><div class="brand">Emma · XV<small>Administración privada</small></div><h1>Iniciar sesión</h1><p class="muted" style="margin:8px 0 24px">Accede con tu cuenta de administrador.</p><form id="loginForm"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" required><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required><button id="loginBtn" class="primary">Entrar al dashboard</button><p id="loginStatus" class="status" role="status"></p></form></section>
 <div id="app" class="layout" hidden><aside class="sidebar"><div class="brand">Emma · XV<small>24 abril 2027</small></div><nav><button class="active" id="overviewBtn">Resumen</button><button id="guestsBtn">Invitados</button></nav><footer><small id="account"></small><button id="logout">Cerrar sesión</button></footer></aside><main class="main"><header class="head"><div><p class="eyebrow">Panel del evento</p><h1>Control de invitados</h1><p class="muted">Administra las invitaciones y respuestas de asistencia.</p></div><button id="newGuest" class="primary">+ Nueva invitación</button></header>
@@ -31,7 +104,7 @@ function render(){
  const q=$('search').value.trim().toLocaleLowerCase('es'), filter=$('filter').value;
  const list=guests.filter(g=>String(g.nombre).toLocaleLowerCase('es').includes(q)&&(filter==='all'||filter===statusOf(g))).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
  $('rows').replaceChildren();$('empty').hidden=list.length>0||!ready;
- for(const g of list){const tr=document.createElement('tr');function cell(text){const td=document.createElement('td');td.textContent=text;tr.append(td);return td;}
+ for(const g of list){const tr=document.createElement('tr');function cell(text){const td=document.createElement('td');td.dataset.label=['Invitado','Pases reservados','Estado','Asistentes','Fecha de respuesta','Acciones'][tr.children.length];td.textContent=text;tr.append(td);return td;}
  cell(g.nombre);cell(g.pases);const td=cell('');const pill=document.createElement('span');pill.className='pill '+statusOf(g);pill.textContent=g.activa?(statusLabel[g.estado]||'Pendiente'):'Desactivada';td.append(pill);cell(g.estado==='pendiente'?'—':g.asistentes);cell(dateText(g.fechaRespuesta));const act=cell('');act.className='actions';for(const [name,fn] of [['Compartir',()=>openShare(g)],['Editar',()=>openEditor(g)],['Eliminar',()=>removeGuest(g)]]){const b=document.createElement('button');b.textContent=name;if(name==='Eliminar')b.className='danger';b.addEventListener('click',fn);act.append(b);} $('rows').append(tr);}
 }
 function openEditor(g=null){editing=g;$('editorTitle').textContent=g?'Editar invitación':'Nueva invitación';$('guestName').value=g?.nombre||'';$('guestPasses').value=g?.pases||1;$('guestState').value=g?.estado||'pendiente';$('guestCount').value=g?.asistentes||1;$('guestActive').checked=g?.activa??true;message('editorStatus','');syncCount();$('editor').showModal();}
